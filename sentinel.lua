@@ -71,12 +71,12 @@ end
 
 local function fire(remote, ...)
 	if not remote then return false end
-	return pcall(function() remote:FireServer(...) end)
+	return pcall(remote.FireServer, remote, ...)
 end
 
 local function invoke(remote, ...)
 	if not remote then return false end
-	return pcall(function() return remote:InvokeServer(...) end)
+	return pcall(remote.InvokeServer, remote, ...)
 end
 
 local function tapCastButton()
